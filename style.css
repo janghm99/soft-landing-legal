@@ -30,3 +30,5 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;font-size:.85rem;color:
 .links a{display:block;padding:14px 18px;background:var(--sky50);border-radius:16px;text-decoration:none;color:var(--ink);font-weight:600}
 .links a:hover{background:var(--sky100)}
 @media (max-width:600px){.card{padding:24px 20px;border-radius:20px}h1{font-size:1.45rem}header.site nav{margin-left:0;width:100%}}
+/* 글자 단위로 줄을 바꿔 본문 줄의 좌우를 꽉 채움 */
+main p,main li,main blockquote{word-break:break-all;text-align:justify;text-justify:inter-character}

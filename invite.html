@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soft-Landing 친구 초대</title>
+<meta property="og:title" content="Soft-Landing 친구 초대">
+<meta property="og:description" content="링크를 눌러 Soft-Landing에서 친구로 추가하세요.">
+<meta property="og:image" content="https://janghm99.github.io/soft-landing-legal/icon.png">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  .invite { text-align: center; padding-top: 32px; }
+  .invite img { width: 96px; height: 96px; border-radius: 22px; }
+  .btn { display: block; margin: 16px auto; max-width: 320px; padding: 14px 18px; border-radius: 12px;
+         background: #17344D; color: #fff; font-weight: 600; text-decoration: none; }
+  .btn.sub { background: #EEF2F6; color: #17344D; }
+  .handle { font-size: 20px; font-weight: 700; }
+</style>
+</head>
+<body>
+<main class="invite">
+  <img src="icon.png" alt="Soft-Landing">
+  <h1>Soft-Landing 친구 초대</h1>
+  <p><span class="handle" id="handle"></span> 님이 함께 착륙하자고 초대했어요.<br>앱에서 열고 [수락]을 누르면 바로 서로 친구가 돼요.</p>
+  <a class="btn" id="open" href="#">앱에서 열기</a>
+  <a class="btn sub" id="store" href="https://play.google.com/store/apps/details?id=com.softlanding.app">앱 설치하기 (Play 스토어)</a>
+  <p style="font-size:13px;color:#667">앱을 설치하고 로그인한 뒤 이 링크를 한 번 더 눌러 주세요.</p>
+</main>
+<script>
+(function () {
+  var pkg = 'com.softlanding.app';
+  var store = 'https://play.google.com/store/apps/details?id=' + pkg;
+  var q = new URLSearchParams(location.search);
+  var t = (q.get('t') || '').toLowerCase();
+  var h = q.get('h') || '';            // 예전 링크(닉네임#태그)
+  var name = q.get('n') || h;
+  document.getElementById('handle').textContent = name || '친구';
+  var path = /^[0-9a-f]{20}$/.test(t) ? 'invite/' + t + (name ? '?n=' + encodeURIComponent(name) : '') : (h ? 'friend/' + encodeURIComponent(h) : '');
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  // 안드로이드: intent 주소로 앱을 열고, 앱이 없으면 Play 스토어로
+  var appUrl = isAndroid
+    ? 'intent://' + path + '#Intent;scheme=softlanding;package=' + pkg +
+      ';S.browser_fallback_url=' + encodeURIComponent(store) + ';end'
+    : 'softlanding://' + path;
+  var btn = document.getElementById('open');
+  btn.href = appUrl;
+  if (path) setTimeout(function () { location.href = appUrl; }, 300);
+})();
+</script>
+</body>
+</html>
